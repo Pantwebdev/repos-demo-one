@@ -3,10 +3,15 @@ version: 0.2
 phases:
   install:
     commands:
-      - powershell -NoProfile -ExecutionPolicy Bypass -File build\publish.ps1
+      - dotnet --version
+
+  build:
+    commands:
+      - dotnet restore
+      - dotnet build WebApp/WebApp.csproj
+      - dotnet publish WebApp/WebApp.csproj -c Release -o publish
 
 artifacts:
   files:
     - '**/*'
-  base-directory: dist
-  discard-paths: no
+  base-directory: publish
