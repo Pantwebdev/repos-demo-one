@@ -9,9 +9,10 @@ phases:
     commands:
       - dotnet restore
       - dotnet build WebApp/WebApp.csproj
-      - dotnet publish WebApp/WebApp.csproj -c Release -o publish
+      - dotnet publish WebApp/WebApp.csproj -c Release -o app
 
 artifacts:
   files:
-    - '**/*'
-  base-directory: publish
+    - appspec.yml
+    - scripts/**/*
+    - app/**/*
